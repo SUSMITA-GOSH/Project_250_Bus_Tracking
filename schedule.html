@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bus Schedule - TrackMyBus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #e0f7fa;
+    }
+
+    header {
+      background-color: #3b7a6d;
+      color: white;
+      padding: 1rem 2rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .schedule-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .schedule-card img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      max-height: 400px;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #00796b;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>Bus Schedule</header>
+
+  <div class="container">
+    <p class="title">Explore Our Campus Bus Schedule</p>
+
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <img src="schedule1.jpg" alt="Schedule 1">
+      </div>
+      <div class="schedule-card">
+        <img src="schedule2.jpg" alt="Schedule 2">
+      </div>
+      <div class="schedule-card">
+        <img src="schedule1.jpg" alt="Schedule 3">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

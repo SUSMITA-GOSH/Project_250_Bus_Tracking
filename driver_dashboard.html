@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Driver Dashboard - TrackMyBus</title>
+
+  <!-- Firebase scripts -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js"></script>
+
+  <!-- Fonts + Styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #bg-video {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .container {
+      background: rgba(234, 242, 245, 0.85);
+      max-width: 500px;
+      margin: 100px auto;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      color: #3b7a6d;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color:#5c9785;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #3f797d;
+    }
+
+    #statusMsg {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: #00796b;
+      min-height: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="video2.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div class="container">
+    <h1>Driver Dashboard</h1>
+    
+    <label for="busSelect">Select Your Bus:</label>
+    <select id="busSelect">
+      <option value="bus1">Bus 1 - Tilagor</option>
+      <option value="bus2">Bus 2 - Naiyorpool</option>
+      <option value="bus3">Bus 3 - Amborkhana</option>
+      <option value="bus4">Bus 4 - Chowhatta</option>
+      <option value="bus5">Bus 5 - Lakkatura</option>
+    </select>
+
+    <button id="shareBtn">Start Sharing Location</button>
+    <p id="statusMsg"></p>
+  </div>
+
+  <script type="module">
+    import { db } from './config.js';
+    import { ref, set } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+    const btn = document.getElementById('shareBtn');
+    const msg = document.getElementById('statusMsg');
+    const busSelect = document.getElementById('busSelect');
+
+    btn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        msg.innerText = '❌ Geolocation is not supported by your browser.';
+        return;
+      }
+
+      msg.innerText = '⏳ Requesting location access...';
+
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          msg.innerText = '✅ Permission granted. Sharing location...';
+
+          navigator.geolocation.watchPosition(
+            (pos) => {
+              const lat = pos.coords.latitude;
+              const lng = pos.coords.longitude;
+              const selectedBus = busSelect.value;
+
+              const locationRef = ref(db, `buses/${selectedBus}`);
+              set(locationRef, {
+                latitude: lat,
+                longitude: lng,
+                timestamp: new Date().toISOString()
+              });
+
+              msg.innerText = `✅ Location updated for ${selectedBus.toUpperCase()}`;
+            },
+            (error) => {
+              msg.innerText = '⚠️ Error while watching position: ' + error.message;
+            },
+            {
+              enableHighAccuracy: true
+            }
+          );
+        },
+        (error) => {
+          msg.innerText = '❌ Location access denied: ' + error.message;
+        }
+      );
+    });
+  </script>
+</body>
+</html>
